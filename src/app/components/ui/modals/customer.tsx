@@ -31,14 +31,14 @@ export default function Modal({
   return (
     <div className="fixed inset-0 z-50 bg-black/70 flex items-center justify-center px-4 md:px-0">
       <div
-        className={`w-full ${widthClass} bg-[#111] border border-gray-800 rounded-2xl shadow-2xl p-6 max-h-[90vh] overflow-y-auto`}
+        className={`w-full ${widthClass} bg-[#141414] border border-gray-700 rounded-2xl shadow-2xl p-6 max-h-[90vh] overflow-y-auto`}
       >
         {/* HEADER */}
         <div className="flex justify-between items-center mb-5">
           <h2 className="text-xl font-semibold text-white">{title}</h2>
           <button
             onClick={onClose}
-            className="text-gray-400 hover:text-white text-lg"
+            className="text-gray-300 hover:text-white text-lg font-semibold"
           >
             ✕
           </button>

@@ -28,7 +28,12 @@ Address: ${customer.address || "N/A"}
 • Shoulder: ${getValue(blouse.shoulder)}
 • Sleeve Length: ${getValue(blouse.sleeveLength)}
 • Mori: ${getValue(blouse.mori)}
-• By Shape: ${getValue(blouse.byshape)}
+• Left Byshape: ${getValue(blouse.leftByshape)}
+• Right Byshape: ${getValue(blouse.rightByshape)}
+• Kotho: ${getValue(blouse.kotho)}
+• Gown Length: ${getValue(blouse.gownLength)}
+• Koti Length: ${getValue(blouse.kotiLength)}
+• Shrug Length: ${getValue(blouse.shrugLength)}
 • Armhole: ${getValue(blouse.armhole)}
 • Front Neck Depth: ${getValue(blouse.frontNeckDepth)}
 • Back Neck Depth: ${getValue(blouse.backNeckDepth)}

@@ -8,7 +8,12 @@ export interface BlouseTopMeasurements {
   shoulder?: number;
   sleeveLength?: number;
   mori?: number;
-  byshape?: number;
+  leftByshape?: number;
+  rightByshape?: number;
+  kotho?: number;
+  gownLength?: number;
+  kotiLength?: number;
+  shrugLength?: number;
   armhole?: number;
   frontNeckDepth?: number;
   backNeckDepth?: number;

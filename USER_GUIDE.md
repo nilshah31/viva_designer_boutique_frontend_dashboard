@@ -124,6 +124,12 @@
      - Dart Point
      - Shoulder Seam
      - Neck Circumference
+     - Left Byshape
+     - Right Byshape
+     - Kotho
+     - Gown Length
+     - Koti Length
+     - Shrug Length
    
    **Validation Rules:**
    - Values must be between 0-100

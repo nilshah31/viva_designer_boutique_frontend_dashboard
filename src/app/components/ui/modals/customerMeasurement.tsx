@@ -13,7 +13,12 @@ export interface BlouseTopMeasurements {
   shoulder?: number;
   sleeveLength?: number;
   mori?: number;
-  byshape?: number;
+  leftByshape?: number;
+  rightByshape?: number;
+  kotho?: number;
+  gownLength?: number;
+  kotiLength?: number;
+  shrugLength?: number;
   armhole?: number;
   frontNeckDepth?: number;
   backNeckDepth?: number;
@@ -57,7 +62,12 @@ const BLOUSE_FIELDS: (keyof BlouseTopMeasurements)[] = [
   "shoulder",
   "sleeveLength",
   "mori",
-  "byshape",
+  "leftByshape",
+  "rightByshape",
+  "kotho",
+  "gownLength",
+  "kotiLength",
+  "shrugLength",
   "armhole",
   "frontNeckDepth",
   "backNeckDepth",
@@ -85,7 +95,12 @@ const BLOUSE_LABELS: Record<keyof BlouseTopMeasurements, string> = {
   shoulder: "Shoulder",
   sleeveLength: "Sleeve Length",
   mori: "Mori",
-  byshape: "By Shape",
+  leftByshape: "Left Byshape",
+  rightByshape: "Right Byshape",
+  kotho: "Kotho",
+  gownLength: "Gown Length",
+  kotiLength: "Koti Length",
+  shrugLength: "Shrug Length",
   armhole: "Armhole",
   frontNeckDepth: "Front Neck Depth",
   backNeckDepth: "Back Neck Depth",
@@ -205,6 +220,7 @@ export default function CustomerMeasurementModal({
         open={open}
         title={`Measurements — ${customerName}`}
         onClose={handleClose}
+        width="lg"
         footer={
           <>
             <button
@@ -251,10 +267,10 @@ export default function CustomerMeasurementModal({
 
         {/* BLOUSE TAB */}
         {activeTab === "blouse" && (
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-5 gap-y-4">
             {BLOUSE_FIELDS.map((key) => (
               <div key={key} className="flex flex-col gap-1">
-                <label className="text-xs text-gray-400">
+                <label className="text-sm font-medium text-gray-200">
                   {BLOUSE_LABELS[key]}
                 </label>
 
@@ -297,7 +313,7 @@ export default function CustomerMeasurementModal({
                       });
                     }
                   }}
-                  className="px-3 py-2 bg-black border border-gray-700 rounded text-white text-sm focus:outline-none focus:border-gold"
+                  className="px-3 py-2.5 bg-[#090909] border border-gray-600 rounded-lg text-white text-sm focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold disabled:bg-[#161616] disabled:text-gray-300 disabled:border-gray-700"
                 />
               </div>
             ))}
@@ -306,10 +322,10 @@ export default function CustomerMeasurementModal({
 
         {/* LEHENGA TAB */}
         {activeTab === "lehenga" && (
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-5 gap-y-4">
             {LEHENGA_FIELDS.map((key) => (
               <div key={key} className="flex flex-col gap-1">
-                <label className="text-xs text-gray-400">
+                <label className="text-sm font-medium text-gray-200">
                   {LEHENGA_LABELS[key]}
                 </label>
 
@@ -352,7 +368,7 @@ export default function CustomerMeasurementModal({
                       });
                     }
                   }}
-                  className="px-3 py-2 bg-black border border-gray-700 rounded text-white text-sm focus:outline-none focus:border-gold"
+                  className="px-3 py-2.5 bg-[#090909] border border-gray-600 rounded-lg text-white text-sm focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold disabled:bg-[#161616] disabled:text-gray-300 disabled:border-gray-700"
                 />
               </div>
             ))}

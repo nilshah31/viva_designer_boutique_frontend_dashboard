@@ -127,7 +127,12 @@ export default async function printCustomerMeasurement(
               <tr><td>Shoulder</td><td>${getValue(blouse.shoulder)}</td></tr>
               <tr><td>Sleeve Length</td><td>${getValue(blouse.sleeveLength)}</td></tr>
               <tr><td>Mori</td><td>${getValue(blouse.mori)}</td></tr>
-              <tr><td>By Shape</td><td>${getValue(blouse.byshape)}</td></tr>
+              <tr><td>Left Byshape</td><td>${getValue(blouse.leftByshape)}</td></tr>
+              <tr><td>Right Byshape</td><td>${getValue(blouse.rightByshape)}</td></tr>
+              <tr><td>Kotho</td><td>${getValue(blouse.kotho)}</td></tr>
+              <tr><td>Gown Length</td><td>${getValue(blouse.gownLength)}</td></tr>
+              <tr><td>Koti Length</td><td>${getValue(blouse.kotiLength)}</td></tr>
+              <tr><td>Shrug Length</td><td>${getValue(blouse.shrugLength)}</td></tr>
               <tr><td>Armhole</td><td>${getValue(blouse.armhole)}</td></tr>
               <tr><td>Front Neck Depth</td><td>${getValue(blouse.frontNeckDepth)}</td></tr>
               <tr><td>Back Neck Depth</td><td>${getValue(blouse.backNeckDepth)}</td></tr>

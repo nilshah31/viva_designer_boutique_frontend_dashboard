@@ -198,7 +198,7 @@ export default function Customers() {
               setSearch(e.target.value);
               setCurrentPage(1);
             }}
-            className="px-4 py-2 rounded-lg bg-black border border-gray-700 text-white text-sm outline-none flex-1 min-w-[200px]"
+            className="px-4 py-2 rounded-lg bg-[#090909] border border-gray-600 text-white text-sm outline-none flex-1 min-w-[200px] placeholder:text-gray-400 focus:border-gold"
           />
 
           {canAddCustomer() && (
@@ -216,7 +216,7 @@ export default function Customers() {
       {/* RESPONSIVE SINGLE SOURCE LAYOUT */}
       <div className="space-y-3">
         {/* HEADER — desktop only */}
-        <div className="hidden md:grid grid-cols-4 text-sm text-gray-400 border-b border-gray-800 pb-2">
+        <div className="hidden md:grid grid-cols-4 text-sm font-medium text-gray-300 border-b border-gray-700 pb-2">
           <div>Customer Name</div>
           <div>Mobile Number</div>
           <div>Address</div>
@@ -224,7 +224,7 @@ export default function Customers() {
         </div>
 
         {paginatedCustomers.length === 0 ? (
-          <p className="text-center py-6 text-gray-500">No customers found</p>
+          <p className="text-center py-6 text-gray-300">No customers found</p>
         ) : (
           paginatedCustomers.map((customer, index) => (
             <div
@@ -232,7 +232,8 @@ export default function Customers() {
               className="
           grid grid-cols-1 gap-3
           md:grid-cols-4 md:items-center
-          bg-[#111] border border-gray-800 rounded-xl p-4
+          bg-[#161616] border border-gray-700 rounded-xl p-4
+          hover:border-gray-600 hover:bg-[#1a1a1a] transition-colors
         "
             >
               {/* Name */}
@@ -244,12 +245,12 @@ export default function Customers() {
               <div className="text-gray-300">{customer.mobile}</div>
 
               {/* Address */}
-              <div className="text-gray-400 text-sm md:text-base">
+              <div className="text-gray-300 text-sm md:text-base">
                 {customer.address}
               </div>
 
               {/* Actions */}
-              <div className="flex gap-5 md:justify-center text-gray-400">
+              <div className="flex flex-wrap gap-5 md:justify-center text-gray-300">
                 <FaRulerCombined
                   onClick={() => {
                     setMeasurementCustomerId(customer.id);
@@ -287,7 +288,7 @@ export default function Customers() {
                   onClick={() => shareToWhatsAppBusiness(customer, allMeasurements[customer.id])}
                   title="Share on WhatsApp Business"
                   className="cursor-pointer text-lg md:text-xl text-gray-400 hover:text-blue-400 transition"
-                  style={{ opacity: 0.7 }}
+                  style={{ opacity: 0.9 }}
                 />
 
                 <FaPencilAlt
