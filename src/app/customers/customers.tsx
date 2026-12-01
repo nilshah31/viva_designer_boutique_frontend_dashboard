@@ -2,13 +2,11 @@
 
 import { useState, useMemo, useEffect } from "react";
 import { FaEye, FaPencilAlt, FaPrint, FaTrash } from "react-icons/fa";
-import { FaWhatsapp } from "react-icons/fa6";
 import CustomerModal from "@/app/components/ui/modals/customer"; // adjust path if needed
 import { FaRulerCombined } from "react-icons/fa6";
 import CustomerMeasurementModal from "@/app/components/ui/modals/customerMeasurement";
 import { CustomerMeasurement } from "../measurements/interfaces/customerMeasurements.interface";
 import printCustomerMeasurement from "./printCustomerMeasurement";
-import { shareToWhatsApp, shareToWhatsAppBusiness } from "./whatsappShareMeasurement";
 import FullScreenLoader from "@/app/components/ui/FullScreenLoader";
 import { useAuth } from "@/app/providers/AuthProvider";
 
@@ -250,65 +248,69 @@ export default function Customers() {
               </div>
 
               {/* Actions */}
-              <div className="flex flex-wrap gap-5 md:justify-center text-gray-300">
-                <FaRulerCombined
+              <div className="flex items-center justify-start md:justify-center gap-1 text-gray-300">
+                <button
+                  type="button"
                   onClick={() => {
                     setMeasurementCustomerId(customer.id);
                     setSelectedCustomer(customer);
                   }}
                   title="Measurement"
-                  className="cursor-pointer text-lg md:text-xl hover:text-green-400 transition"
-                />
+                  aria-label={`Open measurements for ${customer.name}`}
+                  className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg hover:bg-white/10 hover:text-green-400 transition-colors"
+                >
+                  <FaRulerCombined className="text-lg" />
+                </button>
 
-                <FaEye
+                <button
+                  type="button"
                   onClick={() => {
                     setSelectedCustomer(customer);
                     setModalMode("view");
                   }}
-                  title="View Customer Details"
-                  className="cursor-pointer text-lg md:text-xl hover:text-blue-400 transition"
-                />
+                  title="View customer"
+                  aria-label={`View ${customer.name}`}
+                  className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg hover:bg-white/10 hover:text-blue-400 transition-colors"
+                >
+                  <FaEye className="text-lg" />
+                </button>
 
-                {/* ✅ PRINT BUTTON */}
-                <FaPrint
+                <button
+                  type="button"
                   onClick={() => printCustomerMeasurement(customer, allMeasurements[customer.id])}
-                  title="Print Measurement"
-                  className="cursor-pointer text-lg md:text-xl text-gray-400 hover:text-green-300 transition"
-                />
+                  title="Print measurement"
+                  aria-label={`Print measurements for ${customer.name}`}
+                  className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg hover:bg-white/10 hover:text-green-300 transition-colors"
+                >
+                  <FaPrint className="text-lg" />
+                </button>
 
-                {/* ✅ WHATSAPP SHARE BUTTON */}
-                <FaWhatsapp
-                  onClick={() => shareToWhatsApp(customer, allMeasurements[customer.id])}
-                  title="Share on WhatsApp"
-                  className="cursor-pointer text-lg md:text-xl text-gray-400 hover:text-green-500 transition"
-                />
-
-                {/* ✅ WHATSAPP BUSINESS SHARE BUTTON */}
-                <FaWhatsapp
-                  onClick={() => shareToWhatsAppBusiness(customer, allMeasurements[customer.id])}
-                  title="Share on WhatsApp Business"
-                  className="cursor-pointer text-lg md:text-xl text-gray-400 hover:text-blue-400 transition"
-                  style={{ opacity: 0.9 }}
-                />
-
-                <FaPencilAlt
+                <button
+                  type="button"
                   onClick={() => {
                     setSelectedCustomer(customer);
                     setModalMode("edit");
                   }}
-                  title="Edit"
-                  className="cursor-pointer text-lg md:text-xl hover:text-yellow-400 transition"
-                />
+                  title="Edit customer"
+                  aria-label={`Edit ${customer.name}`}
+                  className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg hover:bg-white/10 hover:text-yellow-400 transition-colors"
+                >
+                  <FaPencilAlt className="text-lg" />
+                </button>
 
                 {canDeleteCustomer() && (
-                  <FaTrash
+                  <button
+                    type="button"
                     onClick={() => {
                       setSelectedCustomer(customer);
                       setModalMode("delete");
                     }}
-                    title="Delete"
-                    className="cursor-pointer text-lg md:text-xl hover:text-red-500 transition"
-                  />
+                    title="Delete customer"
+                    aria-label={`Delete ${customer.name}`}
+                    className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg hover:bg-red-500/10 hover:text-red-500 transition-colors"
+                  >
+                    <FaTrash className="text-lg" />
+                  </button>
                 )}
               </div>
             </div>

@@ -174,6 +174,17 @@ export default function CustomerMeasurementModal({
     else onClose();
   };
 
+  const moveToNextInput = (current: HTMLInputElement) => {
+    const inputs = Array.from(
+      document.querySelectorAll<HTMLInputElement>("[data-measurement-input]"),
+    );
+    const nextInput = inputs[inputs.indexOf(current) + 1];
+    if (nextInput) {
+      nextInput.focus();
+      nextInput.select();
+    }
+  };
+
   const handleSave = async () => {
     setIsLoading(true);
     try {
@@ -218,103 +229,117 @@ export default function CustomerMeasurementModal({
       {/* MAIN MODAL */}
       <CustomerModal
         open={open}
-        title={`Measurements — ${customerName}`}
+        title={`Measurements — ${customerName || "Customer"}`}
         onClose={handleClose}
-        width="lg"
+        width="workspace"
         footer={
           <>
+            <span className="mr-auto self-center text-xs md:text-sm text-gray-400 hidden sm:block">
+              {isDirty ? "Unsaved changes" : "Measurements are up to date"}
+            </span>
             <button
+              type="button"
               onClick={handleClose}
               disabled={isLoading}
-              className="px-4 py-2 bg-gray-700 text-white rounded text-sm disabled:opacity-50 disabled:cursor-not-allowed"
+              className="min-h-12 min-w-28 px-5 py-3 bg-gray-700 hover:bg-gray-600 text-white rounded-xl text-sm font-semibold disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
             >
               Close
             </button>
             <button
+              type="button"
               onClick={handleSave}
-              disabled={isLoading}
-              className="px-4 py-2 bg-gold text-black rounded text-sm disabled:opacity-50 disabled:cursor-not-allowed"
+              disabled={isLoading || isViewMode}
+              className="min-h-12 min-w-36 px-6 py-3 bg-gold hover:brightness-110 text-black rounded-xl text-sm font-bold disabled:opacity-50 disabled:cursor-not-allowed transition"
             >
-              Save
+              {isLoading ? "Saving..." : "Save Measurements"}
             </button>
           </>
         }
       >
         {/* Tabs */}
-        <div className="flex border-b border-gray-800 mb-4">
-          <button
-            onClick={() => setActiveTab("blouse")}
-            className={`px-4 py-2 text-sm ${
-              activeTab === "blouse"
-                ? "border-b-2 border-gold text-gold"
-                : "text-gray-400"
-            }`}
-          >
-            Blouse / Top
-          </button>
+        <div className="sticky top-[-1.5rem] z-10 -mx-4 md:-mx-7 px-4 md:px-7 pb-4 mb-6 bg-[#141414] border-b border-gray-800">
+          <div className="inline-flex w-full sm:w-auto rounded-xl bg-[#090909] border border-gray-700 p-1">
+            <button
+              type="button"
+              onClick={() => setActiveTab("blouse")}
+              className={`flex-1 sm:flex-none min-h-11 px-5 py-2 rounded-lg text-sm font-semibold transition-colors ${
+                activeTab === "blouse"
+                  ? "bg-gold text-black shadow"
+                  : "text-gray-300 hover:bg-white/5 hover:text-white"
+              }`}
+            >
+              Blouse / Top
+            </button>
 
-          <button
-            onClick={() => setActiveTab("lehenga")}
-            className={`px-4 py-2 text-sm ${
-              activeTab === "lehenga"
-                ? "border-b-2 border-gold text-gold"
-                : "text-gray-400"
-            }`}
-          >
-            Lehenga / Pant
-          </button>
+            <button
+              type="button"
+              onClick={() => setActiveTab("lehenga")}
+              className={`flex-1 sm:flex-none min-h-11 px-5 py-2 rounded-lg text-sm font-semibold transition-colors ${
+                activeTab === "lehenga"
+                  ? "bg-gold text-black shadow"
+                  : "text-gray-300 hover:bg-white/5 hover:text-white"
+              }`}
+            >
+              Lehenga / Pant
+            </button>
+          </div>
         </div>
 
         {/* BLOUSE TAB */}
         {activeTab === "blouse" && (
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-5 gap-y-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-x-5 gap-y-5 pb-2">
             {BLOUSE_FIELDS.map((key) => (
-              <div key={key} className="flex flex-col gap-1">
-                <label className="text-sm font-medium text-gray-200">
+              <div key={key} className="flex flex-col gap-2">
+                <label htmlFor={`measurement-${key}`} className="text-sm font-medium text-gray-200">
                   {BLOUSE_LABELS[key]}
                 </label>
-
-                <input
-                  type="number"
-                  inputMode="decimal"
-                  value={data.blouseTop?.[key] ?? ""}
-                  disabled={isViewMode}
-                  min="0"
-                  max="100"
-                  step="0.1"
-                  onKeyDown={(e) => {
-                    // Block 'e', 'E', '+', '-' to prevent scientific notation
-                    if (["e", "E", "+", "-"].includes(e.key)) {
-                      e.preventDefault();
-                    }
-                  }}
-                  onChange={(e) => {
-                    let value = e.target.value;
-                    if (value === "") {
-                      setIsDirty(true);
-                      setData({
-                        ...data,
-                        blouseTop: {
-                          ...data.blouseTop,
-                          [key]: undefined,
-                        },
-                      });
-                      return;
-                    }
-                    const numValue = Number(value);
-                    if (!isNaN(numValue) && numValue >= 0 && numValue <= 100) {
-                      setIsDirty(true);
-                      setData({
-                        ...data,
-                        blouseTop: {
-                          ...data.blouseTop,
-                          [key]: numValue,
-                        },
-                      });
-                    }
-                  }}
-                  className="px-3 py-2.5 bg-[#090909] border border-gray-600 rounded-lg text-white text-sm focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold disabled:bg-[#161616] disabled:text-gray-300 disabled:border-gray-700"
-                />
+                <div className="relative">
+                  <input
+                    id={`measurement-${key}`}
+                    data-measurement-input
+                    type="number"
+                    inputMode="decimal"
+                    value={data.blouseTop?.[key] ?? ""}
+                    disabled={isViewMode}
+                    min="0"
+                    max="100"
+                    step="0.1"
+                    enterKeyHint="next"
+                    autoComplete="off"
+                    placeholder="0.0"
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter") {
+                        e.preventDefault();
+                        moveToNextInput(e.currentTarget);
+                        return;
+                      }
+                      if (["e", "E", "+", "-"].includes(e.key)) e.preventDefault();
+                    }}
+                    onChange={(e) => {
+                      const value = e.target.value;
+                      if (value === "") {
+                        setIsDirty(true);
+                        setData({
+                          ...data,
+                          blouseTop: { ...data.blouseTop, [key]: undefined },
+                        });
+                        return;
+                      }
+                      const numValue = Number(value);
+                      if (!isNaN(numValue) && numValue >= 0 && numValue <= 100) {
+                        setIsDirty(true);
+                        setData({
+                          ...data,
+                          blouseTop: { ...data.blouseTop, [key]: numValue },
+                        });
+                      }
+                    }}
+                    className="w-full min-h-12 px-4 py-3 pr-12 bg-[#090909] border border-gray-600 rounded-xl text-white text-base font-medium focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/30 disabled:bg-[#161616] disabled:text-gray-300 disabled:border-gray-700"
+                  />
+                  <span className="pointer-events-none absolute inset-y-0 right-4 flex items-center text-xs font-semibold text-gray-500">
+                    IN
+                  </span>
+                </div>
               </div>
             ))}
           </div>
@@ -322,90 +347,96 @@ export default function CustomerMeasurementModal({
 
         {/* LEHENGA TAB */}
         {activeTab === "lehenga" && (
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-5 gap-y-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-x-5 gap-y-5 pb-2">
             {LEHENGA_FIELDS.map((key) => (
-              <div key={key} className="flex flex-col gap-1">
-                <label className="text-sm font-medium text-gray-200">
+              <div key={key} className="flex flex-col gap-2">
+                <label htmlFor={`measurement-${key}`} className="text-sm font-medium text-gray-200">
                   {LEHENGA_LABELS[key]}
                 </label>
-
-                <input
-                  type="number"
-                  inputMode="decimal"
-                  value={data.lehengaPant?.[key] ?? ""}
-                  disabled={isViewMode}
-                  min="0"
-                  max="100"
-                  step="0.1"
-                  onKeyDown={(e) => {
-                    // Block 'e', 'E', '+', '-' to prevent scientific notation
-                    if (["e", "E", "+", "-"].includes(e.key)) {
-                      e.preventDefault();
-                    }
-                  }}
-                  onChange={(e) => {
-                    let value = e.target.value;
-                    if (value === "") {
-                      setIsDirty(true);
-                      setData({
-                        ...data,
-                        lehengaPant: {
-                          ...data.lehengaPant,
-                          [key]: undefined,
-                        },
-                      });
-                      return;
-                    }
-                    const numValue = Number(value);
-                    if (!isNaN(numValue) && numValue >= 0 && numValue <= 100) {
-                      setIsDirty(true);
-                      setData({
-                        ...data,
-                        lehengaPant: {
-                          ...data.lehengaPant,
-                          [key]: numValue,
-                        },
-                      });
-                    }
-                  }}
-                  className="px-3 py-2.5 bg-[#090909] border border-gray-600 rounded-lg text-white text-sm focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold disabled:bg-[#161616] disabled:text-gray-300 disabled:border-gray-700"
-                />
+                <div className="relative">
+                  <input
+                    id={`measurement-${key}`}
+                    data-measurement-input
+                    type="number"
+                    inputMode="decimal"
+                    value={data.lehengaPant?.[key] ?? ""}
+                    disabled={isViewMode}
+                    min="0"
+                    max="100"
+                    step="0.1"
+                    enterKeyHint="next"
+                    autoComplete="off"
+                    placeholder="0.0"
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter") {
+                        e.preventDefault();
+                        moveToNextInput(e.currentTarget);
+                        return;
+                      }
+                      if (["e", "E", "+", "-"].includes(e.key)) e.preventDefault();
+                    }}
+                    onChange={(e) => {
+                      const value = e.target.value;
+                      if (value === "") {
+                        setIsDirty(true);
+                        setData({
+                          ...data,
+                          lehengaPant: { ...data.lehengaPant, [key]: undefined },
+                        });
+                        return;
+                      }
+                      const numValue = Number(value);
+                      if (!isNaN(numValue) && numValue >= 0 && numValue <= 100) {
+                        setIsDirty(true);
+                        setData({
+                          ...data,
+                          lehengaPant: { ...data.lehengaPant, [key]: numValue },
+                        });
+                      }
+                    }}
+                    className="w-full min-h-12 px-4 py-3 pr-12 bg-[#090909] border border-gray-600 rounded-xl text-white text-base font-medium focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/30 disabled:bg-[#161616] disabled:text-gray-300 disabled:border-gray-700"
+                  />
+                  <span className="pointer-events-none absolute inset-y-0 right-4 flex items-center text-xs font-semibold text-gray-500">
+                    IN
+                  </span>
+                </div>
               </div>
             ))}
           </div>
         )}
       </CustomerModal>
 
-      {/* UNSAVED WARNING MODAL */}
-      <CustomerModal
-        open={showWarning}
-        title="Unsaved Changes"
-        onClose={() => setShowWarning(false)}
-        width="sm"
-        footer={
-          <>
-            <button
-              onClick={() => setShowWarning(false)}
-              className="px-4 py-2 bg-gray-700 text-white rounded text-sm"
-            >
-              Cancel
-            </button>
-            <button
-              onClick={() => {
-                setShowWarning(false);
-                onClose();
-              }}
-              className="px-4 py-2 bg-red-600 text-white rounded text-sm"
-            >
-              Discard
-            </button>
-          </>
-        }
-      >
-        <p className="text-gray-300 text-sm">
-          There are some unsaved changes. Are you sure you want to close?
-        </p>
-      </CustomerModal>
+      {/* UNSAVED CHANGES WARNING */}
+      {showWarning && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+          <div className="w-full max-w-md rounded-2xl bg-[#1e1e2e] p-6 md:p-8 border border-gray-700">
+            <h3 className="text-lg font-semibold text-white">
+              You have unsaved changes
+            </h3>
+            <p className="mt-2 text-sm text-gray-400">
+              Closing this window will discard your changes. If you want to keep
+              them, click "Cancel" and save your changes.
+            </p>
+            <div className="mt-4 flex justify-end gap-3">
+              <button
+                onClick={() => {
+                  setShowWarning(false);
+                  onClose();
+                }}
+                className="flex-1 px-4 py-2 rounded-xl bg-red-600 hover:bg-red-500 text-white text-sm font-semibold transition-colors"
+              >
+                Discard Changes
+              </button>
+              <button
+                onClick={() => setShowWarning(false)}
+                className="flex-1 px-4 py-2 rounded-xl bg-gray-700 hover:bg-gray-600 text-white text-sm font-semibold transition-colors"
+              >
+                Cancel
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </>
   );
 }
